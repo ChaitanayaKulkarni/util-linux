@@ -75,6 +75,10 @@
 #  define BLKDISCARDZEROES _IO(0x12,124)
 # endif
 
+# ifndef BLKVERIFY
+#  define BLKVERIFY _IO(0x12,143)
+# endif
+
 /* disk sequence number, introduced in 5.15 (commit 7957d93b) */
 # ifndef BLKGETDISKSEQ
 #  define BLKGETDISKSEQ _IOR(0x12, 128, uint64_t)

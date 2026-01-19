@@ -300,6 +300,9 @@ endif
 if BUILD_BLKDISCARD
 dist_bashcompletion_DATA += bash-completion/blkdiscard
 endif
+if BUILD_BLKVERIFY
+dist_bashcompletion_DATA += bash-completion/blkverify
+endif
 if BUILD_BLKPR
 dist_bashcompletion_DATA += bash-completion/blkpr
 endif

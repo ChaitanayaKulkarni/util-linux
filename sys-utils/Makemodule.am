@@ -203,6 +203,15 @@ blkdiscard_CFLAGS += -I$(ul_libblkid_incdir)
 endif
 endif
 
+if BUILD_BLKVERIFY
+sbin_PROGRAMS += blkverify
+MANPAGES += sys-utils/blkverify.8
+dist_noinst_DATA += sys-utils/blkverify.8.adoc
+blkverify_SOURCES = sys-utils/blkverify.c lib/monotonic.c
+blkverify_LDADD = $(LDADD) libcommon.la $(REALTIME_LIBS)
+blkverify_CFLAGS = $(AM_CFLAGS)
+endif
+
 if BUILD_BLKZONE
 sbin_PROGRAMS += blkzone
 MANPAGES += sys-utils/blkzone.8

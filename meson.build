@@ -1712,6 +1712,22 @@ if opt and not is_disabler(exe)
   bashcompletions += ['blkdiscard']
 endif
 
+opt = get_option('build-blkverify').allowed()
+exe = executable(
+  'blkverify',
+  blkverify_sources,
+  include_directories : includes,
+  link_with : [lib_common,
+               lib_blkid],
+  install_dir : sbindir,
+  install : opt,
+  build_by_default : opt)
+if opt and not is_disabler(exe)
+  exes += exe
+  manadocs += ['sys-utils/blkverify.8.adoc']
+  bashcompletions += ['blkverify']
+endif
+
 have_linux_blkzoned_h = conf.get('HAVE_LINUX_BLKZONED_H').to_string() == '1'
 
 opt = get_option('build-blkzone').require(have_linux_blkzoned_h).allowed()

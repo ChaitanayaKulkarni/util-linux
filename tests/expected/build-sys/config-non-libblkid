@@ -24,6 +24,7 @@ wdctl:  libsmartcols
 zramctl:  libsmartcols 
 agetty:  
 blkdiscard:  
+blkverify:
 blkpr:  
 blkzone:  
 blockdev:  

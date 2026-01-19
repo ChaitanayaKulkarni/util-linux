@@ -93,6 +93,11 @@ blkdiscard_sources = files(
   monotonic_c
 blkdiscard_manadocs = files('blkdiscard.8.adoc')
 
+blkverify_sources = files(
+  'blkverify.c',
+) + \
+  monotonic_c
+
 blkzone_sources = files(
   'blkzone.c',
 )

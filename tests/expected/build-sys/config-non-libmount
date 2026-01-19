@@ -1,4 +1,5 @@
 blkdiscard:  libblkid 
+blkverify:
 blkid:  libblkid 
 cfdisk:  libfdisk libncursesw libsmartcols libtinfo 
 column:  libsmartcols 
