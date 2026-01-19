@@ -1728,6 +1728,21 @@ if opt and not is_disabler(exe)
   bashcompletions += ['blkverify']
 endif
 
+opt = get_option('build-fsverify').allowed()
+exe = executable(
+  'fsverify',
+  fsverify_sources,
+  include_directories : includes,
+  link_with : [lib_common],
+  install_dir : sbindir,
+  install : opt,
+  build_by_default : opt)
+if opt and not is_disabler(exe)
+  exes += exe
+  manadocs += ['sys-utils/fsverify.8.adoc']
+  bashcompletions += ['fsverify']
+endif
+
 have_linux_blkzoned_h = conf.get('HAVE_LINUX_BLKZONED_H').to_string() == '1'
 
 opt = get_option('build-blkzone').require(have_linux_blkzoned_h).allowed()

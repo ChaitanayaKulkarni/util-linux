@@ -303,6 +303,9 @@ endif
 if BUILD_BLKVERIFY
 dist_bashcompletion_DATA += bash-completion/blkverify
 endif
+if BUILD_FSVERIFY
+dist_bashcompletion_DATA += bash-completion/fsverify
+endif
 if BUILD_BLKPR
 dist_bashcompletion_DATA += bash-completion/blkpr
 endif

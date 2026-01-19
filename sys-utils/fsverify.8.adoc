@@ -1,0 +1,69 @@
+//po4a: entry man manual
+= fsverify(8)
+:doctype: manpage
+:man manual: System Administration
+:man source: util-linux {release-version}
+:page-layout: base
+:command: fsverify
+
+== NAME
+
+fsverify - verify file data blocks on a mounted filesystem
+
+== SYNOPSIS
+
+*fsverify* [options] [*-o* _offset_] [*-l* _length_] _mountpoint_ | _file_
+
+== DESCRIPTION
+
+*fsverify* is used to verify that file data blocks can be read from the underlying storage media. This uses hardware verify commands (NVMe Verify, SCSI VERIFY) when available, falling back to actual reads otherwise.
+
+This is useful for filesystem scrubbing tools that need to verify file data integrity without having to query physical extent mappings, open raw block devices, or issue low-level storage commands.
+
+By default, *fsverify* will verify all data blocks for the given file or mount point. Options may be used to modify this behavior based on range or size, as explained below.
+
+The target argument can be either:
+
+* A _mountpoint_ directory - verifies data blocks for files on that filesystem
+* A regular _file_ path - verifies data blocks for that specific file
+
+Running *fsverify* can help detect storage media errors before they cause data loss.
+
+== OPTIONS
+
+The _offset_ and _length_ arguments may be followed by the multiplicative suffixes KiB (=1024), MiB (=1024*1024), and so on for GiB, TiB, PiB, EiB, ZiB and YiB (the "iB" is optional, e.g., "K" has the same meaning as "KiB") or the suffixes KB (=1000), MB (=1000*1000), and so on for GB, TB, PB, EB, ZB and YB.
+
+*-o*, *--offset* _offset_::
+Byte offset into the file or filesystem from which to start verification. The default value is zero, starting at the beginning.
+
+*-l*, *--length* _length_::
+The number of bytes to verify (counting from the starting point). If the specified value extends past the end of the file, *fsverify* will stop at the file size boundary. The default value of 0 means verify to end of file.
+
+*-p*, *--step* _length_::
+The number of bytes to verify within one iteration. The default is to verify all by one ioctl call.
+
+*-P*, *--progress*::
+Show progress information during the verification process. The progress is displayed as a percentage and shows the number of bytes verified. Progress updates are shown at most once per second.
+
+*-v*, *--verbose*::
+Display the aligned values of _offset_ and _length_. If the *--step* option is specified, it prints the verify progress every second.
+
+include::man-common/help-version.adoc[]
+
+== AUTHORS
+
+mailto:kch@nvidia.com[Chaitanya Kulkarni]
+
+== SEE ALSO
+
+*fstrim*(8),
+*blkverify*(8),
+*mount*(8)
+
+include::man-common/bugreports.adoc[]
+
+include::man-common/footer.adoc[]
+
+ifdef::translation[]
+include::man-common/translation.adoc[]
+endif::[]

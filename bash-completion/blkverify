@@ -1,4 +1,4 @@
-blkverify_module()
+_blkverify_module()
 {
 	local cur prev OPTS
 	COMPREPLY=()

@@ -1,5 +1,6 @@
 blkdiscard:  libblkid 
 blkverify:
+fsverify:
 blkid:  libblkid 
 eject:  libmount 
 findfs:  libblkid 

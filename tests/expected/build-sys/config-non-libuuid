@@ -1,5 +1,6 @@
 blkdiscard:  libblkid 
 blkverify:
+fsverify:
 blkid:  libblkid 
 column:  libsmartcols 
 eject:  libmount 

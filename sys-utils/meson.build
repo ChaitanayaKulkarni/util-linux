@@ -98,6 +98,11 @@ blkverify_sources = files(
 ) + \
   monotonic_c
 
+fsverify_sources = files(
+  'fsverify.c',
+) + \
+  monotonic_c
+
 blkzone_sources = files(
   'blkzone.c',
 )

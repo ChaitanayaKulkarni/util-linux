@@ -212,6 +212,15 @@ blkverify_LDADD = $(LDADD) libcommon.la $(REALTIME_LIBS)
 blkverify_CFLAGS = $(AM_CFLAGS)
 endif
 
+if BUILD_FSVERIFY
+sbin_PROGRAMS += fsverify
+MANPAGES += sys-utils/fsverify.8
+dist_noinst_DATA += sys-utils/fsverify.8.adoc
+fsverify_SOURCES = sys-utils/fsverify.c lib/monotonic.c
+fsverify_LDADD = $(LDADD) libcommon.la libmount.la $(REALTIME_LIBS)
+fsverify_CFLAGS = $(AM_CFLAGS) -I$(ul_libmount_incdir)
+endif
+
 if BUILD_BLKZONE
 sbin_PROGRAMS += blkzone
 MANPAGES += sys-utils/blkzone.8

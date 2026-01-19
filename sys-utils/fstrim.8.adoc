@@ -92,6 +92,7 @@ mailto:kzak@redhat.com[Karel Zak]
 
 *blkdiscard*(8),
 *blkverify*(8),
+*fsverify*(8),
 *mount*(8)
 
 include::man-common/bugreports.adoc[]

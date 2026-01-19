@@ -2233,6 +2233,10 @@ UL_BUILD_INIT([blkverify], [check])
 UL_REQUIRES_LINUX([blkverify])
 AM_CONDITIONAL([BUILD_BLKVERIFY], [test "x$build_blkverify" = xyes])
 
+UL_BUILD_INIT([fsverify], [check])
+UL_REQUIRES_LINUX([fsverify])
+AM_CONDITIONAL([BUILD_FSVERIFY], [test "x$build_fsverify" = xyes])
+
 UL_BUILD_INIT([blkzone], [check])
 UL_REQUIRES_LINUX([blkzone])
 UL_REQUIRES_HAVE([blkzone], [linux_blkzoned_h], [linux/blkzoned.h header])

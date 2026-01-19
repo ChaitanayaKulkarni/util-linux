@@ -23,8 +23,9 @@ uuidparse:  libsmartcols libuuid
 wdctl:  libsmartcols 
 zramctl:  libsmartcols 
 agetty:  
-blkdiscard:  
+blkdiscard:
 blkverify:
+fsverify:
 blkpr:  
 blkzone:  
 blockdev:  
